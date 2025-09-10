@@ -1,0 +1,51 @@
+.workout__card {
+  padding: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.workout__card__header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+.workout__card__title {
+  font-weight: 500;
+  font-size: 18px;
+}
+.workout__card__status {
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.workout__card__description {
+  font-size: 14px;
+  color: #000;
+  margin-top: 8px;
+}
+.workout__card__schedule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workout__card__schedule-icon {
+  font-size: 16px;
+  color: #999;
+}
+.workout__card__schedule-date {
+  font-size: 14px;
+  color: #000;
+  font-weight: 500;
+}
+.workout__card__action {
+  margin-top: auto;
+  width: -moz-max-content;
+  width: max-content;
+  align-self: flex-end;
+  border: 1px solid #323232;
+}/*# sourceMappingURL=WorkoutCard.css.map */

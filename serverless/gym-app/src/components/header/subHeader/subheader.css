@@ -1,0 +1,16 @@
+.sub-head {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to bottom, #628D12, #8ED902);
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.sub-head .sub-title {
+  color: white;
+  font-weight: 500;
+  font-size: 24px;
+  font-family: "Lexend";
+  margin-left: 20px;
+}/*# sourceMappingURL=subheader.css.map */

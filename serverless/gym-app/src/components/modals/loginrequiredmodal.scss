@@ -1,0 +1,77 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background: white;
+    position: relative;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 552px;
+    max-height: 228px;
+    .login-title{
+        font-weight: 500;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #323A3A;
+    }
+    .login-text{
+        font-weight: 300;
+        font-size: 16px;
+        color: #323A3A;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #323A3A;
+      transition: color 0.2s ease-in-out;
+  
+      &:hover {
+        color: #8CD700;
+      }
+    }
+  }
+  
+  .modal-actions {
+    margin-top: 35px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+  }
+  
+  .cancel-btn {
+    padding: 10px 20px;
+    border: 1.5px solid #323A3A;
+    color: #323A3A;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 14px;
+  }
+  
+  .login-btn {
+    background: #8CD700;
+    color: #323A3A;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 400;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+

@@ -1,0 +1,128 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    position: relative;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 552px;
+    max-height: 336px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    .workout-details{
+        display: flex;
+    }
+  }
+  .date-time {
+    display: flex; 
+    gap: 4px; 
+    white-space: nowrap; 
+  }
+  .close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #323A3A;
+  
+    &:hover {
+      color: #8CD700;
+    }
+  }
+  
+  .modal-title {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  
+  .modal-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+  
+  .trainer-information {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    .trainer-photo {
+
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+    }
+  
+    .trainer-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  
+    .trainer-description {
+      font-size: 14px;
+      color: #666;
+    }
+    .rating{
+        .icon{
+            margin-top: 7px;
+        }
+    }
+  }
+  
+  .workout-info{
+    width: max-content;
+  }
+  .details-list {
+    list-style: none;
+    padding: 0;
+    gap: 8px;
+  
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      font-size: 14px;
+      font-weight: 300;
+      color: #323A3A;
+      span{
+        font-size: 14px;
+      font-weight: 500;
+      color: #323A3A;
+      }
+    }
+  }
+  
+  .confirm-button {
+    width: 100%;
+    padding: 10px;
+    height: 50px;
+    text-align: center;
+    background: #8CD700;
+    color: #323A3A;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Lexend';
+  
+    &:hover {
+      background: #74b700;
+    }
+  }
+  

@@ -1,0 +1,17 @@
+.sub-head {
+	width: 100%; //1440px
+	height: 80px;
+	background: linear-gradient(to bottom, #628D12, #8ED902);
+	background-size: cover;
+	display: flex;
+	align-items: center;
+
+	.sub-title {
+		color: white;
+		font-weight: 500;
+		font-size: 24px;
+		font-family: 'Lexend';
+		margin-left: 20px;
+	}
+}
+

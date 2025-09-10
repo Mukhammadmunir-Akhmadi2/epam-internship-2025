@@ -1,0 +1,13 @@
+.container-workouts {
+	width: 100%;
+	padding-top: 80px;
+}
+.workout-container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 40px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+	width: 100%;
+	gap: 32px;
+}

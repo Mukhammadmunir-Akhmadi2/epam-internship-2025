@@ -1,0 +1,195 @@
+// .signup-container {
+//   display: flex;
+//   height: 100vh;
+//   width: 100%;
+//   gap: 10px;
+//   background-color: #fff;
+//   padding: 24px 40px;
+
+//   &__form-section {
+//     flex: 0 0 50%;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+
+//   &__image-section {
+//     flex: 0 0 50%;
+//     height: 100%;
+//     width: 100%;
+//     overflow: hidden;
+//     border-radius: 24px;
+//   }
+
+//   &__image {
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//   }
+// }
+
+// .signup-form {
+//   width: 100%;
+//   max-width: 500px;
+//   display: flex;
+//   flex-direction: column;
+//   text-align: left;
+
+//   &__welcome {
+//     font-size: 14px;
+//     font-weight: 300;
+//     text-transform: uppercase;
+//   }
+
+//   &__title {
+//     font-size: 24px;
+//     font-weight: 500;
+//     margin-bottom: 20px;
+//   }
+
+//   &__name-group {
+//     display: flex;
+//     width: 100%;
+//     gap: 8px;
+//   }
+
+//   &__name-item {
+//     flex-grow: 1;
+//   }
+
+ 
+
+//   &__submit {
+//     margin-top: 20px;
+//     height: 56px;
+//     width: 100%;
+//     font-size: 14px;
+//     font-weight: 500;
+//     color: #000;
+//     // Add additional button styling as needed
+//     // Primary styling depends on UI library
+//   }
+
+//   &__login {
+//     margin-top: 20px;
+//     text-align: center;
+//     font-size: 12px;
+//   }
+
+//   &__login-link {
+//     font-weight: 600;
+//     color: #000;
+//     text-transform: uppercase;
+//     text-decoration: underline;
+
+//     &:hover {
+//       color: #000;
+//     }
+//   }
+// }
+
+
+.signup-container {
+  display: flex;                // Use Flexbox for layout
+  height: 100vh;                // Full viewport height
+  width: 100%;                  // Full width
+  gap: 10px;                    // Space between the form and image sections
+  background-color: #fff;       // White background
+  padding: 24px 40px;           // Padding around content
+  
+  &__form-section {
+    flex: 0 0 50%;              // Takes up 50% of the container width
+    display: flex;              // Flexbox for centering content
+    align-items: center;        // Center vertically
+    justify-content: center;    // Center horizontally
+  }
+
+  &__image-section {
+    flex: 0 0 50%;              // Takes up 50% of the container width
+    height: 100%;               // Full height of the container
+    width: 100%;                // Full width of the container
+    overflow: hidden;           // Prevents overflow of content
+    border-radius: 24px;        // Rounded corners for the image section
+  }
+
+  &__image {
+    width: 100%;                // Make image fill the width of the section
+    height: 100%;               // Make image fill the height of the section
+    object-fit: cover;          // Ensure the image covers the entire area without stretching
+  }
+}
+
+.signup-form {
+  width: 100%;                  // Form takes up full width available
+  max-width: 500px;             // Limits the form's width to 500px
+  display: flex;                // Use Flexbox for layout
+  flex-direction: column;       // Stack form items vertically
+  text-align: left;             // Align text to the left
+
+  &__welcome {
+    font-size: 14px;             // Smaller font size for welcome text
+    font-weight: 300;            // Lighter font weight
+    text-transform: uppercase;   // Uppercase text
+  }
+
+  &__title {
+    font-size: 24px;             // Larger font size for the title
+    font-weight: 500;            // Medium font weight
+    margin-bottom: 20px;         // Margin at the bottom for spacing
+  }
+
+  &__name-group {
+    display: flex;               // Use Flexbox to align name fields side by side
+    width: 100%;                 // Full width
+    gap: 8px;                    // Small gap between name fields
+  }
+
+  &__name-item {
+    flex-grow: 1;                // Allow name fields to take equal space
+  }
+
+  &__submit {
+    margin-top: 20px;            // Margin at the top for spacing
+    height: 56px;                // Set height of the button
+    width: 100%;                 // Button takes up full width
+    font-size: 14px;             // Font size for the button text
+    font-weight: 500;            // Medium font weight
+    color: #000;                 // Black color for the text
+    background-color:#45a049 ;//#4CAF50  // Green background for the submit button
+    border: none;               // Remove border
+    border-radius: 4px;         // Rounded corners for the button
+    &:hover {
+      background-color: #45a049; // Darker green on hover
+    }
+    &:focus {
+      outline: none;             // Remove focus outline
+    }
+  }
+
+  &__login {
+    margin-top: 20px;            // Margin at the top for spacing
+    text-align: center;          // Center-align the login text
+    font-size: 12px;             // Smaller font size
+  }
+
+  &__login-link {
+    font-weight: 600;            // Bold font weight for the link
+    color: #000;                 // Black color for the link
+    text-transform: uppercase;   // Uppercase text
+    text-decoration: underline;  // Underlined text for the link
+    &:hover {
+      color: #000;               // Hover effect to keep the link color black
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-container {
+    flex-direction: column; // Stack sections vertically on smaller screens
+  }
+}
+
+.ant-form-item-explain {
+  color: red;                 // Red color for error messages
+  font-size: 12px;            // Smaller font size for error text
+}

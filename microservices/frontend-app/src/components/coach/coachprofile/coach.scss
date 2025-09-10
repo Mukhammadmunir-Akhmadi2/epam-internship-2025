@@ -1,0 +1,488 @@
+.coach-profile {
+  padding: 100px 0 50px 0;
+}
+
+.coach-reference {
+  width: fit-content;
+  height: 25px;
+  margin: 0 0 0 40px;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 6px;
+
+  .coach-path {
+    font-weight: 500;
+    font-size: 14px;
+
+  }
+
+  .coach-name {
+    font-weight: 300;
+    font-size: 14px;
+    color: #4B5563;
+  }
+}
+
+
+.main {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+
+.aside {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  // padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  margin: 10px 0 0 20px;
+
+}
+
+.aside__image {
+  width: 320px;
+  height: 386px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.aside__content {
+  padding: 10px 10px 0 10px;
+  display: flex;
+  flex-direction: column;
+
+
+
+  .info-head {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+
+    .head-left {
+      height: 44px;
+      height: fit-content;
+      width: 216px;
+
+      .head-name {
+        font-weight: 500;
+        font-size: 18px;
+
+      }
+
+      .head-description {
+        font-weight: 300;
+        font-size: 12px;
+        color: #4B5563;
+        margin-top: 5px;
+      }
+    }
+
+    .head-grade {
+      height: 20px;
+      width: 52px;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+
+      .grade-number {
+        color: #4B5563;
+        font-weight: 500;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+.aside__subtitle {
+  color: gray;
+  font-size: 14px;
+}
+
+.aside__rating {
+  font-weight: bold;
+  display: block;
+  margin: 8px 0;
+}
+
+.aside__about,
+.aside__specialization,
+.aside__certificates {
+  text-align: left;
+  margin-top: 16px;
+}
+
+.coach-story {
+  font-size: 14px;
+  font-weight: 300;
+  color: #4B5563;
+}
+
+
+.aside__specialization h3,
+.aside__certificates h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.aside__certificates {
+  .certification__item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    /* space between rows */
+  }
+
+  .certification__icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+  }
+
+  a {
+    color: #323A3A;
+    /* typical link blue */
+    text-decoration: underline;
+    font-size: 14px;
+  }
+
+}
+
+
+
+.aside__about h3 {
+  font-size: 14px;
+  font-weight: 500;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.aside__button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+
+.aside__button--primary {
+  background: #9EF300;
+  color: #323A3A;
+  font-weight: 500;
+  font-family: 'Lexend';
+  font-size: 14px;
+}
+
+ul {
+  list-style: none;
+}
+
+.aside__button--secondary {
+  background: #f8f8f8;
+  border: 1px solid #323A3A;
+  color: #323A3A;
+  font-weight: 400;
+  font-family: 'Lexend';
+  font-size: 14px;
+}
+
+.specialization__list {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  justify-content: center;
+}
+
+.specialization__list ul {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+
+}
+
+.specialization__list li {
+  padding: 8px 6px;
+  font-size: 12px;
+  color: #4B5563;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.content {
+  .schedule {
+    .schedule-title {
+      font-weight: 300;
+      font-size: 14px;
+      color: #4B5563;
+      margin-bottom: 35px;
+    }
+
+    .date-container {
+      display: grid;
+      grid-template-columns: repeat(2, 2fr);
+      margin-right: 15px;
+
+      .slots {
+        .slots-title {
+          display: flex;
+          justify-content: space-between;
+          margin: 0 40px 0 40px;
+          align-items: center;
+          height: 40px;
+
+          h4 {
+            color: #323A3A;
+            font-weight: 300;
+            font-size: 18px;
+          }
+
+          .available-text {
+            color: #4B5563;
+            font-weight: 300;
+            font-size: 14px;
+          }
+        }
+
+        .slots-list {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+
+          ul {
+            width: 100%;
+
+            li {
+              padding: 20px;
+
+              margin-bottom: 8px;
+              border-radius: 5px;
+              text-align: center;
+              transition: all 0.2s ease-in-out;
+              font-weight: 300;
+              color: #4B5563;
+              cursor: pointer;
+              font-size: 18px;
+
+              &:hover {
+                border: 1.5px solid #9EF300;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .upcoming-workouts {
+    padding-top: 40px;
+    .schedule-title {
+      font-weight: 300;
+      font-size: 14px;
+      color: #4B5563;
+    }
+
+    .event {
+      height: 60px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      background: #D7DEE4;
+
+      &::before {
+        content: "";
+        left: 0;
+        top: 10%;
+        height: 100%;
+        width: 10px;
+        background-color: #A1D8FE;
+        border-radius: 3px;
+      }
+
+      .event-details {
+        display: flex;
+        align-items: center;
+        flex: start;
+        margin-right: auto;
+        justify-content: space-between;
+
+        .event-name {
+          font-weight: 500;
+          font-size: 18px;
+          margin-left: 30px;
+        }
+
+        .event-time {
+          margin-left: 60px;
+          font-weight: 300;
+          font-size: 14px;
+        }
+      }
+
+      .duration {
+        display: flex;
+        margin-right: 40px;
+        align-items: center;
+        justify-content: space-evenly;
+
+        .duration-text {
+          color: #4B5563;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .feedback {
+    margin-top: 60px;
+
+    .feedback-part {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .down {
+        position: relative;
+        margin-right: 30px;
+
+        label {
+          margin-right: 10px;
+          font-weight: 300;
+          font-size: 14px;
+          color: #4B5563;
+        }
+
+        select {
+          padding: 8px;
+          border: none;
+          outline: none;
+          font-weight: 500;
+          font-size: 14px;
+          color: #323A3A;
+          font-family: 'Lexend';
+
+          option {
+            color: #4B5563;
+          }
+        }
+      }
+
+    }
+
+    .feedback-title {
+      font-weight: 300;
+      font-size: 14px;
+      color: #4B5563;
+    }
+
+    .feedbacks-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+
+      .review {
+        width: 320px;
+        height: 348px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 15px;
+
+        .headline {
+          display: flex;
+          padding: 24px 24px 24px 0;
+
+          .headline-top {
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+
+            .headline-info {
+              .user-name {
+                color: #323A3A;
+                font-size: 18px;
+                font-weight: 500;
+              }
+
+              .user-feedback-date {
+                font-size: 12px;
+                font-weight: 400;
+                color: #4B5563;
+              }
+            }
+
+            .headline-grade {
+              margin-left: 40px;
+            }
+          }
+        }
+
+        .text-part {
+          padding: 0 24px 0 0;
+
+          .feedback-text {
+            font-weight: 300;
+            font-size: 14px;
+            color: #4B5563;
+          }
+        }
+
+
+
+      }
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+
+      .page-number {
+        font-size: 14px;
+        font-weight: 300;
+        color: #4B5563;
+        cursor: pointer;
+        transition: color 0.3s ease;
+
+        &.active {
+          font-weight: 700;
+          position: relative;
+          color: black;
+
+          &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 3px;
+            background-color: #b6ff00;
+          }
+        }
+
+        &:hover {
+          color: black;
+        }
+      }
+
+      .next {
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #444;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: black;
+        }
+      }
+    }
+
+  }
+}

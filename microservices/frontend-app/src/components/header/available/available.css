@@ -1,0 +1,219 @@
+.available-content {
+  width: 100%;
+  padding-top: 50px;
+  padding-left: 30px;
+  margin-left: 0 auto;
+  margin-right: 0 auto;
+}
+.available-content .available-title {
+  text-transform: uppercase;
+  font-family: "Lexend";
+  font-size: 14px;
+  font-weight: 300;
+  color: #323A3A;
+}
+.available-content .row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-top: 15px;
+  max-height: 100vh;
+  margin-bottom: 30px;
+}
+@media (max-width: 1100px) {
+  .available-content .row {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+.available-content .row .card {
+  min-width: 625px;
+  height: 350px;
+  border-radius: 16px;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.12);
+  margin-bottom: 20px;
+  margin-right: 0 auto;
+}
+.available-content .row .card .work-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+.available-content .row .card .work-info .trainer-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.available-content .row .card .work-info .trainer-info .avatar {
+  height: 88px;
+  width: 88px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.available-content .row .card .work-info .trainer-info .personal-info {
+  width: 300px;
+  height: 88px;
+  margin: 10px 0 0 14px;
+  row-gap: 10px;
+}
+.available-content .row .card .work-info .trainer-info .personal-info .trainer-name {
+  font-family: "Lexend";
+  font-weight: 500;
+  font-size: 18px;
+  color: #4B5563;
+  margin-bottom: 5px;
+}
+.available-content .row .card .work-info .trainer-info .personal-info .trainer-description {
+  font-weight: 300;
+  font-family: "Lexend";
+  font-size: 14px;
+  color: #4B5563;
+  margin-bottom: 10px;
+}
+.available-content .row .card .work-info .trainer-info .personal-info .grade {
+  font-weight: 300;
+  font-size: 14px;
+  font-family: "Lexend";
+  color: #4B5563;
+}
+.available-content .row .card .work-info .trainer-info .personal-info .grade .list-icon {
+  width: 16px;
+  height: 16px;
+  margin: 10px 0 0 7px;
+}
+.available-content .row .card .work-info .booking-details {
+  width: 208px;
+  height: 108px;
+  border: 2px solid #9EF300;
+  display: flex;
+  border-radius: 12px;
+  justify-content: flex-end;
+  text-align: right;
+  gap: 10px;
+  background-color: inherit;
+  position: relative;
+}
+.available-content .row .card .work-info .booking-details .details-text {
+  font-family: "Lexend";
+  font-weight: 300;
+  font-size: 12px;
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  padding: 0 4px;
+  background-color: inherit;
+}
+.available-content .row .card .work-info .booking-details .details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Space between list items */
+  padding: 0;
+  margin: 15px 10px 0 0;
+}
+.available-content .row .card .work-info .booking-details .details-list li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* Space between icon and text */
+  font-size: 14px;
+  font-family: "Lexend", sans-serif;
+  color: #4B5563;
+}
+.available-content .row .card .work-info .booking-details .details-list li .list-word {
+  font-weight: 500;
+  font-size: 14px;
+}
+.available-content .row .card .content-details .content-text {
+  font-weight: 300;
+  font-family: "Lexend";
+  font-size: 14px;
+  line-height: 40px;
+  margin-top: 10px;
+  margin-left: 15px;
+  color: #4B5563;
+}
+.available-content .row .card .content-details .speciality {
+  margin-top: 10px;
+}
+.available-content .row .card .content-details .speciality .available-text {
+  font-weight: 300;
+  margin-left: 15px;
+  font-family: "Lexend";
+  font-size: 14px;
+  line-height: 20px;
+  color: #4B5563;
+  margin-bottom: 10px;
+}
+.available-content .row .card .content-details .speciality .times {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.available-content .row .card .content-details .speciality .times .times {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 16px;
+}
+.available-content .row .card .content-details .speciality .times .times li {
+  font-weight: 300;
+  font-family: "Lexend";
+  font-size: 14px;
+  color: #4B5563;
+  background-color: rgba(216, 236, 179, 0.4);
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.available-content .row .card .content-details .actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 16px 16px 16px;
+  gap: 16px;
+}
+.available-content .row .card .content-details .actions .book-workout1 {
+  height: 40px;
+  width: 308px;
+  background-color: #9EF300;
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 14px;
+  font-family: "Lexend";
+  border-radius: 8px;
+  border: none;
+}
+.available-content .row .card .content-details .actions .book-workout1 {
+  height: 40px;
+  width: 100%;
+  background-color: #9EF300;
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 14px;
+  font-family: "Lexend";
+  border-radius: 8px;
+  border: none;
+}
+.available-content .row .card .content-details .actions .book-workout {
+  height: 40px;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 14px;
+  font-family: "Lexend";
+  border-radius: 8px;
+  color: #4B5563;
+}/*# sourceMappingURL=available.css.map */

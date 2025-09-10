@@ -1,0 +1,12 @@
+account_id: '471112613959'
+lambdas_alias_name: dev
+logs_expiration: 30
+region: eu-west-3
+user_table: User_Table
+workout_table: Workout_Table
+feedback_table: Feedback_Table
+cognito_pool: fitness-app-userpool
+api_gateway: gym-app-api
+fitness_queue: fitness_queue
+report_table: Report_Table
+event_bridge_rule : ses_email_trigger

@@ -1,0 +1,1618 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "gym-app-api",
+    "version": "2025-03-17T06:42:52Z"
+  },
+  "servers": [
+    {
+      "url": "https://f56mqsv2hd.execute-api.eu-west-3.amazonaws.com/{basePath}",
+      "variables": {
+        "basePath": {
+          "default": "dev"
+        }
+      }
+    }
+  ],
+
+  "paths": {
+    "/auth/sign-up": {
+      "post": {
+        "summary": "creates a new user account",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpRequestBody"
+              }
+            }
+          },
+          "description": "User parameters",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "message: User successfully registered",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Invalid username/password supplied"
+          },
+          "409": {
+            "description": "message: User already exists"
+          },
+          "500": {
+            "description": "message: Internal Server Error"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/auth/sign-in": {
+      "post": {
+        "summary": "authenticates users and grants them access to the application",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestBody"
+              }
+            }
+          },
+          "description": "User parameters",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "response",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Invalid username/password supplied"
+          },
+          "409": {
+            "description": "message: User already exists"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/workouts/available": {
+      "get": {
+        "summary": "returns a list of workouts available for booking",
+        "parameters": [
+          {
+            "description": "Activity type",
+            "example": "YOGA",
+            "in": "query",
+            "name": "activity",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YOGA",
+                "PILATES",
+                "CARDIO",
+                "WEIGHTS",
+                "STRENGTH",
+                "FLEXIBILITY"
+              ]
+            }
+          },
+          {
+            "description": "Workout date",
+            "example": "2024-06-08",
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Workout time",
+            "example": "10:00",
+            "in": "query",
+            "name": "time",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Workout time",
+              "example": "10:00"
+            }
+          },
+          {
+            "description": "Coach ID",
+            "example": "582846d5c951184d705b65d1",
+            "in": "query",
+            "name": "coachId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Coach ID",
+              "example": "582846d5c951184d705b65d1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutListResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "message: no workout found"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/workouts": {
+      "post": {
+        "summary": "booking a new workout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookNewWorkoutRequestBody"
+              }
+            }
+          },
+          "description": "Book new workout parameters",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookSuccessRespond"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Bad Request"
+          },
+          "404": {
+            "description": "message: User not found | No workout found for the given coachId and date"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/workouts/booked": {
+      "get": {
+        "summary": "returns a list of booked workouts",
+        "parameters": [
+          {
+            "description": "User id",
+            "in": "query",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "582846d5c951184d705b65d1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookedWorkoutListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Missing required parameter userId"
+          },
+          "404": {
+            "description": "message: User not found"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/workouts/{workoutId}": {
+      "delete": {
+        "summary": "canceling booked workout",
+        "parameters": [
+          {
+            "name": "workoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Missing required parameter: workoutId"
+          },
+          "404": {
+            "description": "message: Workout not found | User not found"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/coaches": {
+      "get": {
+        "summary": "returns list coaches",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachListBriefResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "message: no content"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/coaches/{coachId}": {
+      "get": {
+        "summary": "returns detailed information on coach",
+        "parameters": [
+          {
+            "name": "coachId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachesDetailedRespondBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "message: coach not found"
+          },
+          "500": {
+            "description": "message: Internal Server"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/coaches/{coachId}/available-slots/{date}": {
+      "get": {
+        "summary": "returns coach available time slots for date",
+        "parameters": [
+          {
+            "name": "coachId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutTimeSlotsBody"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Bad Request || Invalid date format. Use YYYY-MM-DD"
+          },
+          "404": {
+            "description": "message: No available workouts found for this date"
+          },
+          "500": {
+            "description": "message: internal error"
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/coaches/{coachId}/feedbacks": {
+      "get": {
+        "summary": "returns feedbacks",
+        "parameters": [
+          {
+            "description": "Coach id",
+            "in": "path",
+            "name": "coachId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "582846d5c951184d705b65d1"
+            }
+          },
+          {
+            "description": "Page number",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "description": "Page size",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 3
+            }
+          },
+          {
+            "description": "Sort by. Repeatable (rating,asc | rating,desc | date,asc | date,desc)",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "rating,asc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachFeedbackPageResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/feedbacks": {
+      "post": {
+        "summary": "gives feedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostFeedbackRequestBody"
+              }
+            }
+          },
+          "description": "User parameters",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFeedbackResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "message: Invalid JSON format"
+          },
+          "404": {
+            "description": "message: User not found"
+          },
+          "500": {
+            "description": "message: internal error"
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/feedbacks/{userId}": {
+      "get": {
+        "summary": "returns user feedbacks",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackListResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "message: User not found"
+          },
+          "500": {
+            "description": "message: internal error"
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "GET",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "summary": "returns user profile",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      },
+      "put": {
+        "summary": "updates user profile",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    },
+    "/users/{userId}/password": {
+      "put": {
+        "summary": "changes user password",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "fitness-app-authorizer": []
+          }
+        ],
+        "x-amazon-apigateway-integration": {
+          "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:471112613959:function:fitness_handler/invocations",
+          "responses": {
+            "default": {
+              "statusCode": "200",
+              "responseParameters": {
+                "method.response.header.Access-Control-Allow-Origin": "'*'"
+              }
+            }
+          },
+          "passthroughBehavior": "when_no_match",
+          "type": "aws_proxy"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Empty": {
+        "title": "Empty Schema",
+        "type": "object"
+      },
+      "LoginRequestBody": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User email",
+            "example": "jonson_doe@example.com"
+          },
+          "password": {
+            "type": "string",
+            "description": "User password",
+            "example": "YT56tt4&"
+          }
+        }
+      },
+      "SignUpRequestBody": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User email",
+            "example": "jonson_doe@example.com"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "User first name",
+            "example": "Jonson"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "User last name",
+            "example": "Doe"
+          },
+          "password": {
+            "type": "string",
+            "description": "User password",
+            "example": "YT56tt4&"
+          },
+          "preferableActivity": {
+            "type": "string",
+            "description": "User preferences",
+            "example": "YOGA",
+            "enum": [
+              "YOGA",
+              "PILATES",
+              "CARDIO",
+              "WEIGHTS",
+              "STRENGTH",
+              "FLEXIBILITY"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "User target",
+            "example": "LOSE_WEIGHT",
+            "enum": [
+              "LOSE_WEIGHT",
+              "GAIN_WEIGHT",
+              "IMPROVE_FLEXIBILITY",
+              "GENERAL_FITNESS",
+              "BUILD_MUSCLE",
+              "REHABILITATION_RECOVERY"
+            ]
+          }
+        }
+      },
+      "Token": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "userId": {
+                "type": "string",
+                "description": "user id",
+                "example": "SDafFKjhs343askfe34343"
+              },
+              "name": {
+                "type": "string",
+                "description": "user name",
+                "example": "Jonson Doe"
+              },
+              "role": {
+                "type": "string",
+                "description": "user role",
+                "example": "USER"
+              },
+              "email": {
+                "type": "string",
+                "description": "user email",
+                "example": "jonson_doe@example.com"
+              }
+            }
+          }
+        }
+      },
+      "WorkoutListResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutDetailsRespond"
+            }
+          }
+        }
+      },
+      "WorkoutDetailsRespond": {
+        "type": "object",
+        "properties": {
+          "coachId": {
+            "type": "string",
+            "description": "Coach ID",
+            "example": "582846d5c951184d705b65d1"
+          },
+          "coachAvatar": {
+            "type": "string",
+            "description": "Coach avatar URL",
+            "example": "/avatar.jpg"
+          },
+          "coachName": {
+            "type": "string",
+            "description": "Coach name",
+            "example": "John Doe"
+          },
+          "coachDescription": {
+            "type": "string",
+            "description": "Coach description",
+            "example": "Certified fitness instructor with 10 years of experience."
+          },
+          "rating": {
+            "type": "number",
+            "description": "Coach rating",
+            "example": 4.8
+          },
+          "activity": {
+            "type": "string",
+            "description": "Type of activity",
+            "enum": [
+              "YOGA",
+              "PILATES",
+              "CARDIO",
+              "WEIGHTS",
+              "STRENGTH",
+              "FLEXIBILITY"
+            ],
+            "example": "YOGA"
+          },
+          "date": {
+            "type": "string",
+            "description": "Workout date",
+            "example": "2024-05-05"
+          },
+          "duration": {
+            "type": "string",
+            "description": "Workout duration",
+            "example": "1"
+          },
+          "time": {
+            "type": "string",
+            "description": "Workout time",
+            "example": "10:00 AM"
+          },
+          "description": {
+            "type": "string",
+            "description": "Workout description",
+            "example": "A relaxing yoga session for beginners."
+          },
+          "alternateTimes": {
+            "type": "array",
+            "description": "Alternative available times",
+            "items": {
+              "type": "string"
+            },
+            "example": ["08:00-09:00 AM", "12:00-13:00 PM", "05:00-06:00 PM"]
+          }
+        }
+      },
+      "BookNewWorkoutRequestBody": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "Client ID",
+            "example": "582845d5c951174d605b65d1"
+          },
+          "coachId": {
+            "type": "string",
+            "description": "Coach ID",
+            "example": "672946d5c951184d705b64c3"
+          },
+          "date": {
+            "type": "string",
+            "description": "Workout date",
+            "example": "2024-06-08"
+          },
+          "timeSlot": {
+            "type": "string",
+            "description": "Time slot",
+            "example": "8:00-9:00 AM"
+          }
+        }
+      },
+      "BookSuccessRespond": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "success message",
+            "example": "The new workout has been scheduled successfully"
+          }
+        }
+      },
+      "BookedWorkoutListResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookedWorkoutResponse"
+            }
+          }
+        }
+      },
+      "BookedWorkoutResponse": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Response when the user is a client",
+            "properties": {
+              "workoutId": {
+                "type": "string",
+                "description": "Workout ID",
+                "example": "582846d5c951184d705b65d1"
+              },
+              "clientId": {
+                "type": "string",
+                "description": "Client ID",
+                "example": "582845d5c951174d605b65d1"
+              },
+              "coachId": {
+                "type": "string",
+                "description": "Coach ID",
+                "example": "672946d5c951184d705b64c3"
+              },
+              "activity": {
+                "type": "string",
+                "description": "Sport type",
+                "example": "YOGA",
+                "enum": ["YOGA", "PILATES", "CARDIO", "WEIGHTS", "STRENGTH", "FLEXIBILITY"]
+              },
+              "dateTime": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Workout date and time",
+                "example": "2024-06-08T08:00:00"
+              },
+              "name": {
+                "type": "string",
+                "description": "Workout name",
+                "example": "Morning Yoga"
+              },
+              "duration": {
+                "type": "string",
+                "description": "Workout duration",
+                "example": "1"
+              },
+              "description": {
+                "type": "string",
+                "description": "Workout description",
+                "example": "A relaxing yoga session to start the day."
+              },
+              "state": {
+                "type": "string",
+                "description": "Workout state",
+                "example": "SCHEDULED",
+                "enum": ["SCHEDULED", "IN_PROGRESS", "WAITING_FOR_FEEDBACK", "FINISHED", "CANCELLED"]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Response when the user is a coach (includes usersId)",
+            "properties": {
+              "workoutId": {
+                "type": "string",
+                "description": "Workout ID",
+                "example": "582846d5c951184d705b65d1"
+              },
+              "coachId": {
+                "type": "string",
+                "description": "Coach ID",
+                "example": "672946d5c951184d705b64c3"
+              },
+              "activity": {
+                "type": "string",
+                "description": "Sport type",
+                "example": "YOGA",
+                "enum": ["YOGA", "PILATES", "CARDIO", "WEIGHTS", "STRENGTH", "FLEXIBILITY"]
+              },
+              "dateTime": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Workout date and time",
+                "example": "2024-06-08T08:00:00"
+              },
+              "name": {
+                "type": "string",
+                "description": "Workout name",
+                "example": "Morning Yoga"
+              },
+              "duration": {
+                "type": "string",
+                "description": "Workout duration",
+                "example": "1"
+              },
+              "description": {
+                "type": "string",
+                "description": "Workout description",
+                "example": "A relaxing yoga session to start the day."
+              },
+              "state": {
+                "type": "string",
+                "description": "Workout state",
+                "example": "SCHEDULED",
+                "enum": ["SCHEDULED", "IN_PROGRESS", "WAITING_FOR_FEEDBACK", "FINISHED", "CANCELLED"]
+              },
+              "usersId": {
+                "type": "array",
+                "description": "List of user IDs attending the workout (only for Coaches)",
+                "items": {
+                  "type": "string"
+                },
+                "example": ["115920ae-1011-7019-a1d8-cbd10566d781", "71a930be-f021-700b-c6c9-4ce025413451"]
+              }
+            }
+          }
+        ]
+      },
+      "CoachListBriefResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoachBriefInfo"
+            }
+          }
+        }
+      },
+      "CoachBriefInfo": {
+        "type": "object",
+        "properties": {
+          "coachId": {
+            "type": "string",
+            "description": "Coach ID",
+            "example": "672946d5c951184d705b64c3"
+          },
+          "name": {
+            "type": "string",
+            "description": "Coach name",
+            "example": "John Doe"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief summary about the coach",
+            "example": "Certified fitness trainer with 10 years of experience."
+          },
+          "motivationPitch": {
+            "type": "string",
+            "description": "Motivational message from the coach",
+            "example": "Let's achieve your fitness goals together!"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "URL of the coach's profile image",
+            "example": "/profile.jpg"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Average rating of the coach",
+            "example": 4.8
+          }
+        }
+      },
+      "CoachesDetailedRespondBody": {
+        "type": "object",
+        "properties": {
+          "coachId": {
+            "type": "string",
+            "description": "Coach ID",
+            "example": "672946d5c951184d705b64c3"
+          },
+          "name": {
+            "type": "string",
+            "description": "Coach name",
+            "example": "John Doe"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief summary about the coach",
+            "example": "Certified fitness trainer with 10 years of experience."
+          },
+          "motivationPitch": {
+            "type": "string",
+            "description": "Motivational message from the coach",
+            "example": "Let's achieve your fitness goals together!"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "URL of the coach's profile image",
+            "example": "https://example.com/profile.jpg"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Average rating of the coach",
+            "example": 4.8
+          },
+          "specializations": {
+            "type": "array",
+            "description": "List of specializations",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Yoga", "Cardio", "Strength Training"]
+          },
+          "fileUrls": {
+            "type": "array",
+            "description": "List of URLs to files related to the coach",
+            "items": {
+              "type": "string"
+            },
+            "example": ["https://example.com/certificate1.pdf", "https://example.com/certificate2.pdf"]
+          },
+          "about": {
+            "type": "string",
+            "description": "Detailed information about the coach",
+            "example": "I have 8 years of experience in the field, having studied various styles of yoga and completed rigorous training programs. I have taught diverse groups, from beginners to advanced practitioners, in both studio and private settings. I have regularly engaged in community events and wellness retreats, inspiring others on their yoga journeys."
+          },
+          "workoutDates": {
+            "type": "array",
+            "description": "Available workout dates",
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": ["2024-06-08", "2024-06-09", "2024-06-10"]
+          }
+        }
+      },
+      "WorkoutTimeSlotsBody": {
+        "type": "object",
+        "properties": {
+          "timeSlots": {
+            "type": "array",
+            "description": "List of available time slots",
+            "example": [
+              "8:00-9:00 AM",
+              "9:00-10:00 AM",
+              "10:00-11:00 AM",
+              "3:00-4:00 PM",
+              "4:00-5:00 PM"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Time slot in HH:mm format",
+              "example": "8:00-9:00 AM"
+            }
+          },
+          "duration": {
+            "type": "string",
+            "description": "Duration of the workout session",
+            "example": "1"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of activity",
+            "example": "Yoga",
+            "enum": [
+              "Yoga",
+              "Pilates",
+              "Strength Training",
+              "Cardio",
+              "HIIT"
+            ]
+          }
+        }
+      },
+      "CoachFeedbackPageResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackInfo"
+            }
+          },
+          "currentPage": {
+            "type": "integer",
+            "description": "Current page number",
+            "format": "int32",
+            "example": 1
+          },
+          "totalElements": {
+            "type": "integer",
+            "description": "Total number of elements",
+            "format": "int64",
+            "example": 9
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Total number of pages",
+            "format": "int32",
+            "example": 3
+          }
+        }
+      },
+      "FeedbackInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Feedback ID",
+            "example": "123456"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Name of the client who gave feedback",
+            "example": "Jane Doe"
+          },
+          "message": {
+            "type": "string",
+            "description": "Feedback message",
+            "example": "Great coaching experience!"
+          },
+          "clientImageUrl": {
+            "type": "string",
+            "description": "URL to the client's profile image",
+            "example": "https://example.com/jane.jpg"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Rating given by the client",
+            "example": 4.8
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of feedback submission",
+            "example": "2024-06-08"
+          }
+        }
+      },
+      "PostFeedbackRequestBody": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "ID of the client providing feedback",
+            "example": "b169200e-60f1-709b-ba80-87f894ccde3a"
+          },
+          "coachId": {
+            "type": "string",
+            "description": "ID of the coach receiving feedback",
+            "example": "215990be-a091-70be-639b-66795cae1ab6"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Feedback message",
+            "example": "Great workout! The coach was very supportive and provided excellent guidance."
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Rating given by the client",
+            "example": 5.0
+          },
+          "workoutId": {
+            "type": "string",
+            "description": "ID of the workout session",
+            "example": "workout-105"
+          }
+        }
+      },
+      "PostFeedbackResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Confirmation message after successfully posting feedback",
+            "example": "feedback posted successfully"
+          }
+        }
+      },
+      "FeedbackListResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetUserFeedbacksResponseBody"
+            }
+          }
+        }
+      },
+      "GetUserFeedbacksResponseBody": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User ID of the feedback provider",
+            "example": "user-789"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Name of the client who gave feedback",
+            "example": "Jane Doe"
+          },
+          "clientImageUrl": {
+            "type": "string",
+            "description": "URL to the client's profile image",
+            "example": "https://example.com/jane.jpg"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Feedback message",
+            "example": "Great coaching experience!"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of feedback submission",
+            "example": "2024-06-08"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Rating given by the client",
+            "example": 4.8
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "fitness-app-authorizer": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header",
+        "x-amazon-apigateway-authtype": "cognito_user_pools",
+        "x-amazon-apigateway-authorizer": {
+          "x-syndicate-cognito-userpool-names": ["${cognito_pool}"],
+          "type": "cognito_user_pools"
+        }
+      }
+    }
+  },
+  "x-syndicate-openapi-tags": {
+    "team": "3"
+  }
+}

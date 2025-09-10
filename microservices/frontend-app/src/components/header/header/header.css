@@ -1,0 +1,158 @@
+header.header-component {
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  display: flex;
+  z-index: 1000;
+  justify-content: space-between;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  align-items: center;
+}
+header.header-component .header-logo {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  width: 126px;
+  height: 32px;
+  top: 6px;
+  left: 33px;
+}
+header.header-component .logo-title {
+  font-weight: 400;
+  font-size: 20px;
+  font-family: "Lexend";
+}
+
+.navbar {
+  width: 292px;
+  height: 24px;
+  margin-right: auto;
+  padding-left: 100px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  font-weight: 300;
+  font-size: 20px;
+  font-family: "Lexend";
+  transition: background-color 0.3s ease;
+  border-bottom: 3px solid transparent;
+  width: 200px;
+  padding-left: 50px;
+}
+.nav-links li {
+  cursor: pointer;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  padding: 2px 0;
+  transition: border-bottom 0.3s ease;
+}
+.nav-links li:hover a {
+  border-bottom: solid 3px #9EF300;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 50px;
+  gap: 24px;
+}
+.user-info img {
+  cursor: pointer;
+}
+
+.log-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 77px;
+  height: 40px;
+  margin: 7px 40px 0 0;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid #000;
+  font-family: "Lexend", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  background: transparent;
+  color: #000;
+}
+.log-btn:focus {
+  outline: none;
+}
+
+.user-info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+}
+.user-info .profile {
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  width: 216px;
+  height: 236px;
+  padding: 15px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.dropdown-menu .user-details {
+  font-size: 16px;
+  text-align: left;
+}
+.dropdown-menu .user-details .user-name {
+  font-weight: 500;
+  font-size: 16px;
+  color: #323A3A;
+  text-align: center;
+}
+.dropdown-menu .user-details .user-email {
+  font-weight: 300;
+  font-size: 14px;
+  color: #323A3A;
+}
+.dropdown-menu .account-settings {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  font-size: 14px;
+}
+.dropdown-menu .account-settings .settings-icon {
+  margin: 12px 10px 0 0;
+}
+.dropdown-menu .account-settings .settings-data span {
+  font-weight: 500;
+  font-size: 16px;
+  color: #323A3A;
+}
+.dropdown-menu .logout-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background: white;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.dropdown-menu .logout-btn:hover {
+  background: #f0f0f0;
+}/*# sourceMappingURL=header.css.map */
